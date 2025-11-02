@@ -2,8 +2,13 @@ import express from 'express';
 import cors from 'cors';
 import multer from 'multer';
 import parseInput from './parse.js'
+import getEvents from './events.js'
+import dotenv from 'dotenv'
 
+dotenv.config({ path: './.env' })
 const app = express();
+const OLLAMA_URL = process.env.OLLAMA_URL
+console.log(OLLAMA_URL)
 const PORT = 3001;
 
 // Middleware
@@ -50,9 +55,8 @@ app.post('/api/extract-events', (req, res, next) => {
     const fileBuffer = req.file.buffer;
     const text = await parseInput(fileBuffer)
     
-    // TODO: Process the PDF buffer here
-    // You can use libraries like pdf-parse to extract text:
-    // const text = await pdfParse(fileBuffer);
+    const events = await getEvents(text, OLLAMA_URL)
+    console.log(events)
     
     // Mock data for now
     const mockEvents = [
@@ -72,7 +76,7 @@ app.post('/api/extract-events', (req, res, next) => {
       }
     ];
 
-    res.json({ events: mockEvents });
+    res.json({ events: events});
     
     // File is automatically garbage collected after this
 
@@ -81,6 +85,10 @@ app.post('/api/extract-events', (req, res, next) => {
     res.status(500).json({ error: 'Failed to process file' });
   }
 });
+
+app.get('/exportGoogle', (req, res) =>{
+  
+})
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);

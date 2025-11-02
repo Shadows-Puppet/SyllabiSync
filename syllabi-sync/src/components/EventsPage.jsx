@@ -137,12 +137,7 @@ export default function EventsPage() {
                     <div className="flex items-center gap-2 text-gray-600 mb-1">
                       <Calendar size={16} />
                       <span className="text-sm">
-                        {new Date(event.date).toLocaleDateString('en-US', { 
-                          weekday: 'long', 
-                          year: 'numeric', 
-                          month: 'long', 
-                          day: 'numeric' 
-                        })}
+                        {event.date}
                       </span>
                     </div>
                     <p className="text-sm text-gray-500 mb-1">⏰ {event.time}</p>
